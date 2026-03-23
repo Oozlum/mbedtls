@@ -2,6 +2,7 @@ option(USE_STATIC_MBEDTLS_LIBRARY "Build Mbed TLS static library." ON)
 option(USE_SHARED_MBEDTLS_LIBRARY "Build Mbed TLS shared library." OFF)
 option(LINK_WITH_PTHREAD "Explicitly link Mbed TLS library to pthread." OFF)
 option(LINK_WITH_TRUSTED_STORAGE "Explicitly link Mbed TLS library to trusted_storage." OFF)
+option(LINK_WITH_LIBRT "Explicitly link Mbed TLS library to librt -- required for clock_gettime, etc." OFF)
 
 # Set the project root directory if it's not already defined, as may happen if
 # the library folder is included directly by a parent project, without
@@ -245,6 +246,10 @@ endif()
 
 if(LINK_WITH_TRUSTED_STORAGE)
     set(libs ${libs} trusted_storage)
+endif()
+
+if(LINK_WITH_LIBRT)
+  set(libs ${libs} "rt")
 endif()
 
 if (NOT USE_STATIC_MBEDTLS_LIBRARY AND NOT USE_SHARED_MBEDTLS_LIBRARY)
